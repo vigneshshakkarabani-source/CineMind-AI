@@ -1,0 +1,1 @@
+"""Optional structured intent providers."""

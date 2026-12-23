@@ -1,0 +1,1 @@
+113 pytest tests passed including 76 prior, 30 API and seven integration and frontend tests. Chrome exercised three favorites, demo viewer switching, all five feedback actions, reset, multi-turn chat, search, navigation and nine charts. Desktop and narrow screenshots are listed below. Provider fallback tests were mocked. Live LLMs were not called.

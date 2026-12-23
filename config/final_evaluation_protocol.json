@@ -1,0 +1,42 @@
+{
+  "frozen": "2026-12-23T06:18:06.964179+00:00",
+  "identity": {
+    "training_fingerprint": "6413f4d088034f424b4b533bc380ce85d2adbf37038446699b444dbfadd38a11",
+    "validation_fingerprint": "bf5accbd157504ac54ec5e8d7d4940b0962548cfbc16fed98d58b8833d9fb204",
+    "catalog_version": "313ae46d1db72369eb8da6d2af9e41d84c17ac067a52a91b11eb6a33f4bbad01",
+    "model_version": "3.0"
+  },
+  "code": {
+    "__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "base.py": "fb23b4ab5616249c58313d3c737fdc5a958b04135c5809aebb0af96580dcdfa7",
+    "collaborative.py": "0d50070a203c7ba2cd752f2f35c8b321c839db070410b112e3a2c71a02eb7d35",
+    "content_based.py": "0b069c6042feaa11605b867e0456de7189fec89542fd61ee0a71aa118aabced7",
+    "hybrid.py": "0729074bee9f4c9be17bb274f1486e289c52ff7f61cf6b2e74965a33c1036c10",
+    "popularity.py": "ef5433cf34952d6035db8cef756826cfdca3fbff8567e4b2f1043883ff611cd8",
+    "metrics.py": "cbadb00f6c69377b7c89e4191b041fe1a9f79442d2a610ebf4d44f9ebc48b137",
+    "final_training.py": "0df910e0adf47eebebbb6ead13500f4d995f9a1279df40415d63e5d963697fbb",
+    "final_evaluation.py": "1a3b3e52dbc306ce4dcbc05cf26c85b14795c919d311d5590a1d0a95a6fa41b9"
+  },
+  "config": "7b8703dc42268dead6aa855bbcfc34fd2bf13bf171aa072d7cd56d0ba359eafb",
+  "python": "3.11.15",
+  "versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.17.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.10.3",
+    "pytest": "8.4.1"
+  },
+  "test_sha256": "e2866fca47d35a07f6269a4bcc925eaca4aa1c2141893879e737ab5abb1cf8aa",
+  "fit": "train + validation",
+  "split": "test",
+  "candidates": "all catalog minus combined history, score descending then movieId ascending",
+  "relevance": "binary rating >= 4",
+  "minimum_history": 5,
+  "min_positive": 1,
+  "k": 10,
+  "metrics": "macro precision recall ndcg, union / catalog, timed recommend, joblib bytes",
+  "groups": "history <50, 50-149, >=150",
+  "bootstrap": "paired users 5000 draws seed 42"
+}

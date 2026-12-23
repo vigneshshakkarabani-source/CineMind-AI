@@ -1,0 +1,17 @@
+name: offline
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m compileall -q src backend frontend
+      - run: python -c "import backend.main, frontend.services.api_client, src.evaluation.final_training"
+      - run: python -m pytest -v tests/test_metrics.py tests/test_model_evaluation.py tests/test_recommendation_engine.py tests/test_session_manager.py
+

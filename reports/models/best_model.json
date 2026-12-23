@@ -1,0 +1,16 @@
+{
+  "training_fingerprint": "6413f4d088034f424b4b533bc380ce85d2adbf37038446699b444dbfadd38a11",
+  "validation_fingerprint": "bf5accbd157504ac54ec5e8d7d4940b0962548cfbc16fed98d58b8833d9fb204",
+  "catalog_version": "313ae46d1db72369eb8da6d2af9e41d84c17ac067a52a91b11eb6a33f4bbad01",
+  "model_version": "3.0",
+  "model": "popularity",
+  "selection_metric": "ndcg_at_10",
+  "validation_score": 0.059236025100736035,
+  "selected_hyperparameters": {
+    "threshold": 4
+  },
+  "hybrid_weight": 1.0,
+  "random_seed": 42,
+  "evaluation_date": "2026-12-22T18:42:52.886203+00:00",
+  "rationale": "Maximum macro validation NDCG@10. Prefer standalone on an endpoint tie."
+}

@@ -1,0 +1,16 @@
+{
+  "freeze": "086595247c66275560aa9024bbe70fc1bb68ca0452af8c0692db922f11c4007f",
+  "completed": "2026-12-23T06:18:53.412958+00:00",
+  "files": {
+    "test_predictions.csv": "92ec259997f22839c2f34a42f9a7ffabee66994f5bc5d461c092a63105479ca3",
+    "test_per_user_metrics.csv": "1b4b4f866f0e45b6ebaed3027413898496c26abd8241c91843e5340162977d90",
+    "test_results.csv": "6dcea35f554a2f5ace415e4c138f09c1bf92826688c7832b5a5ea0ce6bac39b8",
+    "test_results.json": "890502a733fce932227f43ef0a1d1f1780c293dbe3c05c79b4d3eacb5566bcd4"
+  },
+  "models": {
+    "popularity": "b42cfd411d4884d87b50957637d7a8425fdd913a1bf653cd4118fe64dfe177a3",
+    "content": "81a3bd502fe21740ff09583ec5622e4612f370c370faef3971a080023e6a35ff",
+    "collaborative": "39f3fe0855f2d22c35cd6f4e80ef610046cffda4bf384b6209838cf03995dbbd",
+    "hybrid": "20e5ea4ca18ef96301782d3c3e86415bbd01b71bc49a180dadfd336174c7f509"
+  }
+}

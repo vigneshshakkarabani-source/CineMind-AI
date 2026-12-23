@@ -1,0 +1,2 @@
+model,precision_at_10,recall_at_10,dcg_at_10,ndcg_at_10,eligible_users,catalog_coverage,split
+popularity,0.035543278084714545,0.05926051887855915,0.18914275283640944,0.059236025100736035,543,0.009238349414904538,validation

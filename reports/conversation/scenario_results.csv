@@ -1,0 +1,21 @@
+scenario,category,repeat,passed,issues,providers
+S01,cold-start,1,True,,rule_based
+S02,cold-start,1,True,,rule_based
+S03,cold-start,1,True,,rule_based
+S04,cold-start,1,True,,rule_based
+S05,follow-up,1,True,,"rule_based,rule_based,rule_based,rule_based"
+S06,follow-up,1,True,,"rule_based,rule_based"
+S07,follow-up,1,True,,"rule_based,rule_based"
+S08,follow-up,1,True,,"rule_based,rule_based"
+S09,conflicts,1,True,,"rule_based,rule_based"
+S10,conflicts,1,True,,"rule_based,rule_based"
+S11,conflicts,1,True,,"rule_based,rule_based"
+S12,conflicts,1,True,,rule_based
+S13,feedback,1,True,,"rule_based,rule_based"
+S14,feedback,1,True,,"rule_based,rule_based"
+S15,feedback,1,True,,"rule_based,rule_based"
+S16,feedback,1,True,,"rule_based,rule_based,rule_based"
+S17,unsupported metadata,1,True,,rule_based
+S18,unsupported metadata,1,True,,rule_based
+S19,unsupported metadata,1,True,,rule_based
+S20,unsupported metadata,1,True,,rule_based

@@ -1,0 +1,2 @@
+model,precision_at_10,recall_at_10,ndcg_at_10,eligible_users,catalog_coverage,average_inference_ms,median_inference_ms,p95_inference_ms,fallback_users,split,training_time_seconds,model_size_mb
+content,0.0038674033149171273,0.009823250245235384,0.007536065680045081,543,0.0825292547731472,1.572529654126635,1.2868000194430351,3.239369951188562,1,validation,0.11771789996419102,4.22844

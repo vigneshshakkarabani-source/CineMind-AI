@@ -1,0 +1,8 @@
+config/final*.json -text
+reports/final/test*.csv -text
+reports/final/test*.json -text
+*.png binary
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.mp4 binary

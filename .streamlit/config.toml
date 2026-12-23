@@ -1,0 +1,19 @@
+[theme]
+base = "dark"
+primaryColor = "#9869FF"
+backgroundColor = "#0B0F19"
+secondaryBackgroundColor = "#141A2B"
+textColor = "#F5F7FF"
+font = "sans serif"
+
+[server]
+address = "127.0.0.1"
+headless = true
+fileWatcherType = "none"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false

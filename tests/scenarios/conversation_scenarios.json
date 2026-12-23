@@ -1,0 +1,602 @@
+[
+  {
+    "id": "S01",
+    "category": "cold-start",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "I liked Shutter Island.",
+        "expected_state": {
+          "liked_movie_ids": [
+            74458
+          ],
+          "seed_movie_ids": [
+            74458
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [
+          74458
+        ],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S02",
+    "category": "cold-start",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "I like Inception and Interstellar.",
+        "expected_state": {
+          "liked_movie_ids": [
+            79132,
+            109487
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [
+          79132,
+          109487
+        ],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S03",
+    "category": "cold-start",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Recommend Comedy or Romance movies",
+        "expected_state": {
+          "required_genres": [
+            "Comedy",
+            "Romance"
+          ],
+          "genre_logic": "OR"
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S04",
+    "category": "cold-start",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Recommend movies",
+        "expected_state": {},
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S05",
+    "category": "follow-up",
+    "initial_state": {
+      "user_id": 1
+    },
+    "turns": [
+      {
+        "message": "Recommend Action movies",
+        "expected_state": {
+          "required_genres": [
+            "Action"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Only movies after 2010",
+        "expected_state": {
+          "minimum_year": 2011,
+          "required_genres": [
+            "Action"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Before 2020",
+        "expected_state": {
+          "maximum_year": 2019,
+          "minimum_year": 2011
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Forget the year restriction",
+        "expected_state": {
+          "maximum_year": null,
+          "minimum_year": null,
+          "required_genres": [
+            "Action"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S06",
+    "category": "follow-up",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Show me comedy movies from the 1990s",
+        "expected_state": {
+          "minimum_year": 1990,
+          "maximum_year": 1999
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Show me 5 more movies",
+        "expected_state": {
+          "required_genres": [
+            "Comedy"
+          ]
+        },
+        "required_results": 5,
+        "forbidden_results": [
+          "previous"
+        ],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S07",
+    "category": "follow-up",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Recommend something like Shutter Island but no horror.",
+        "expected_state": {
+          "seed_movie_ids": [
+            74458
+          ],
+          "excluded_genres": [
+            "Horror"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Actually horror is fine.",
+        "expected_state": {
+          "excluded_genres": [],
+          "seed_movie_ids": [
+            74458
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S08",
+    "category": "follow-up",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "I like King Kong",
+        "expected_state": {
+          "liked_movie_ids": []
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": ""
+      },
+      {
+        "message": "1",
+        "expected_state": {
+          "liked_movie_ids": [
+            2366
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [
+          2366
+        ],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S09",
+    "category": "conflicts",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Only horror movies",
+        "expected_state": {
+          "required_genres": [
+            "Horror"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "No horror",
+        "expected_state": {
+          "required_genres": [
+            "Horror"
+          ],
+          "excluded_genres": []
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S10",
+    "category": "conflicts",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "From 2010",
+        "expected_state": {
+          "minimum_year": 2010
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Before 2000",
+        "expected_state": {
+          "minimum_year": 2010,
+          "maximum_year": null
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S11",
+    "category": "conflicts",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "No comedy",
+        "expected_state": {
+          "excluded_genres": [
+            "Comedy"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Require comedy",
+        "expected_state": {
+          "required_genres": [],
+          "excluded_genres": [
+            "Comedy"
+          ]
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S12",
+    "category": "conflicts",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Only movies after 2050",
+        "expected_state": {
+          "minimum_year": 2051
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S13",
+    "category": "feedback",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "/recommend",
+        "expected_state": {},
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "I have seen the first one.",
+        "expected_state": {
+          "seen_movie_ids": [
+            "first"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [
+          "first"
+        ],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S14",
+    "category": "feedback",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "/recommend",
+        "expected_state": {},
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "/like 2",
+        "expected_state": {
+          "liked_movie_ids": [
+            "second"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [
+          "second"
+        ],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S15",
+    "category": "feedback",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "/recommend",
+        "expected_state": {},
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Dislike number 3",
+        "expected_state": {
+          "disliked_movie_ids": [
+            "third"
+          ]
+        },
+        "required_results": 10,
+        "forbidden_results": [
+          "third"
+        ],
+        "clarify": false,
+        "contains": ""
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S16",
+    "category": "feedback",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "/recommend",
+        "expected_state": {},
+        "required_results": 10,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "Remove the second recommendation.",
+        "expected_state": {
+          "skipped_movie_ids": [
+            "second"
+          ],
+          "disliked_movie_ids": []
+        },
+        "required_results": 10,
+        "forbidden_results": [
+          "second"
+        ],
+        "clarify": false,
+        "contains": ""
+      },
+      {
+        "message": "/why 1",
+        "expected_state": {},
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": false,
+        "contains": "training"
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S17",
+    "category": "unsupported metadata",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Recommend movies under 90 minutes",
+        "expected_state": {
+          "required_genres": []
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": "Runtime"
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S18",
+    "category": "unsupported metadata",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "English action movies",
+        "expected_state": {
+          "required_genres": []
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": "Language"
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S19",
+    "category": "unsupported metadata",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Who directed Toy Story?",
+        "expected_state": {
+          "required_genres": []
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": "Director"
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  },
+  {
+    "id": "S20",
+    "category": "unsupported metadata",
+    "initial_state": {
+      "user_id": null
+    },
+    "turns": [
+      {
+        "message": "Movies on Netflix",
+        "expected_state": {
+          "required_genres": []
+        },
+        "required_results": 0,
+        "forbidden_results": [],
+        "clarify": true,
+        "contains": "Streaming"
+      }
+    ],
+    "pass_if": "All state, count, forbidden ID, clarification, evidence and isolation checks pass."
+  }
+]

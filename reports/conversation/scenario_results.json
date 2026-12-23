@@ -1,0 +1,180 @@
+{
+  "summary": {
+    "mode": "offline rule_based",
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "hard_filter_violations": 0,
+    "invalid_movie_ids": 0,
+    "invented_titles": 0,
+    "unsupported_claims": 0,
+    "cross_session_leaks": 0,
+    "manual_review": 0,
+    "duplicates": 0,
+    "turns": 34,
+    "average_ms": 1.272,
+    "p95_ms": 2.118
+  },
+  "scenarios": [
+    {
+      "scenario": "S01",
+      "category": "cold-start",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    },
+    {
+      "scenario": "S02",
+      "category": "cold-start",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    },
+    {
+      "scenario": "S03",
+      "category": "cold-start",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    },
+    {
+      "scenario": "S04",
+      "category": "cold-start",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    },
+    {
+      "scenario": "S05",
+      "category": "follow-up",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based,rule_based,rule_based"
+    },
+    {
+      "scenario": "S06",
+      "category": "follow-up",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S07",
+      "category": "follow-up",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S08",
+      "category": "follow-up",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S09",
+      "category": "conflicts",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S10",
+      "category": "conflicts",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S11",
+      "category": "conflicts",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S12",
+      "category": "conflicts",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    },
+    {
+      "scenario": "S13",
+      "category": "feedback",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S14",
+      "category": "feedback",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S15",
+      "category": "feedback",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based"
+    },
+    {
+      "scenario": "S16",
+      "category": "feedback",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based,rule_based,rule_based"
+    },
+    {
+      "scenario": "S17",
+      "category": "unsupported metadata",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    },
+    {
+      "scenario": "S18",
+      "category": "unsupported metadata",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    },
+    {
+      "scenario": "S19",
+      "category": "unsupported metadata",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    },
+    {
+      "scenario": "S20",
+      "category": "unsupported metadata",
+      "repeat": 1,
+      "passed": true,
+      "issues": "",
+      "providers": "rule_based"
+    }
+  ]
+}

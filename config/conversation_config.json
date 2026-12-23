@@ -1,0 +1,6 @@
+{
+  "fuzzy_threshold": 78,
+  "suggestion_threshold": 64,
+  "max_choices": 8,
+  "max_message_chars": 1200
+}

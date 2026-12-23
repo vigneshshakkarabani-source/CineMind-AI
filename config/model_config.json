@@ -1,0 +1,100 @@
+{
+  "selection": {
+    "training_fingerprint": "6413f4d088034f424b4b533bc380ce85d2adbf37038446699b444dbfadd38a11",
+    "validation_fingerprint": "bf5accbd157504ac54ec5e8d7d4940b0962548cfbc16fed98d58b8833d9fb204",
+    "catalog_version": "313ae46d1db72369eb8da6d2af9e41d84c17ac067a52a91b11eb6a33f4bbad01",
+    "model_version": "3.0",
+    "model": "popularity",
+    "selection_metric": "ndcg_at_10",
+    "validation_score": 0.059236025100736035,
+    "selected_hyperparameters": {
+      "threshold": 4
+    },
+    "hybrid_weight": 1.0,
+    "random_seed": 42,
+    "evaluation_date": "2026-12-22T18:42:52.886203+00:00",
+    "rationale": "Maximum macro validation NDCG@10. Prefer standalone on an endpoint tie."
+  },
+  "models": {
+    "popularity": {
+      "threshold": 4
+    },
+    "collaborative": {
+      "latent_factors": 50,
+      "learning_rate": 0.005,
+      "regularization": 0.05,
+      "maximum_epochs": 50,
+      "evaluation_interval": 5,
+      "patience": 3,
+      "seed": 42,
+      "best_epoch": 5
+    },
+    "content": {
+      "features": "binary genres",
+      "threshold": 4,
+      "tie_break": "movieId ascending"
+    },
+    "hybrid": {
+      "alpha": 1.0,
+      "best_interior": 0.75
+    }
+  },
+  "grid": [
+    [
+      20,
+      0.005,
+      0.02
+    ],
+    [
+      20,
+      0.005,
+      0.05
+    ],
+    [
+      20,
+      0.01,
+      0.02
+    ],
+    [
+      20,
+      0.01,
+      0.05
+    ],
+    [
+      50,
+      0.005,
+      0.02
+    ],
+    [
+      50,
+      0.005,
+      0.05
+    ],
+    [
+      50,
+      0.01,
+      0.02
+    ],
+    [
+      50,
+      0.01,
+      0.05
+    ]
+  ],
+  "weights": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "batch_size": 128,
+  "protocol": {
+    "split": "validation",
+    "k": 10,
+    "minimum_history": 5,
+    "positive_threshold": 4,
+    "min_positive": 1,
+    "candidates": "all unseen"
+  }
+}

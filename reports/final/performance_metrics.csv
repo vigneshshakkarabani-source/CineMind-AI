@@ -1,0 +1,7 @@
+endpoint,runs,average_ms,median_ms,p95_ms
+health,20,2.386,2.208,3.05
+search,20,5.285,5.312,5.952
+recommend,20,15.839,8.867,18.822
+chat,20,13.974,12.398,30.365
+feedback,20,9.753,9.882,10.687
+reset,20,3.435,3.268,4.611

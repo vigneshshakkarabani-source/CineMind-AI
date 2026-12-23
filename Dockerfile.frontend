@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOME=/home/cine PYTHONPATH=/app
+RUN useradd --create-home cine
+RUN pip install --no-cache-dir streamlit==1.51.0 plotly==6.4.0 pandas==2.2.3 pydantic==2.11.7 pydantic-settings==2.11.0 requests==2.34.2
+COPY frontend frontend
+COPY .streamlit .streamlit
+COPY backend/config.py backend/config.py
+COPY backend/schemas backend/schemas
+COPY src/conversation/schemas.py src/conversation/schemas.py
+USER cine
+EXPOSE 8501
+CMD ["python","-m","streamlit","run","frontend/app.py","--server.address=0.0.0.0","--server.headless=true","--browser.gatherUsageStats=false"]
+
