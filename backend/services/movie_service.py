@@ -65,9 +65,12 @@ class Catalog:
         if include or exclude or minimum or maximum:
             rows = [m for m in rows if set(include)<=set(m["genres"]) and not set(exclude)&set(m["genres"])
                     and (not (minimum or maximum) or m["year"] and (minimum or 0)<=m["year"]<=(maximum or 2100))]
-        if sort=="title":
-            rows.sort(key=lambda m:m["clean_title"].casefold())
+        if sort in ("title","title_desc"):
+            rows.sort(key=lambda m:m["clean_title"].casefold(), reverse=sort=="title_desc")
         elif sort!="match":
-            field = {"year":"year","popular":"training_count","rating":"training_average"}[sort]
-            rows.sort(key=lambda m:-(m[field] or 0))
+            field = {"year":"year", "oldest":"year", "popular":"training_count",
+                     "least_votes":"training_count", "rating":"training_average",
+                     "lowest_rating":"training_average"}[sort]
+            direction = -1 if sort in ("year","popular","rating") else 1
+            rows.sort(key=lambda m:(m[field] is None, direction*(m[field] or 0), m["movieId"]))
         return dict(total=len(rows),movies=rows[offset:offset+limit])

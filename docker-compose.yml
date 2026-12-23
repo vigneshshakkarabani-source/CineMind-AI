@@ -27,5 +27,8 @@ services:
         condition: service_healthy
     environment:
       BACKEND_URL: http://backend:8000
+    volumes:
+      - ./data/raw:/app/data/raw:ro
+      - ./data/posters:/app/data/posters:ro
     ports: ["127.0.0.1:8501:8501"]
 

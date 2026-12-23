@@ -1,4 +1,7 @@
 """Original, deterministic vector scenery for offline title cards."""
+import csv
+from functools import lru_cache
+from pathlib import Path
 import random
 from base64 import b64encode
 from html import escape
@@ -10,6 +13,49 @@ PALETTES = [
     ("#23163e","#963f78","#f17d70","#fff2c8","#311733"),
     ("#191946","#4b58b3","#91b8ff","#ece9ff","#171932"),
     ("#242347","#9a4957","#e39c56","#ffeabb","#201c31")]
+
+
+@lru_cache(maxsize=1)
+def imdb_ids():
+    links = Path(__file__).resolve().parents[2] / "data/raw/links.csv"
+    if not links.is_file():
+        return {}
+    with links.open(encoding="utf-8-sig", newline="") as stream:
+        return {int(row["movieId"]): row["imdbId"].zfill(7)
+                for row in csv.DictReader(stream) if row["imdbId"].isdigit()}
+
+
+def local_poster(imdb):
+    path = Path(__file__).resolve().parents[2] / "data/posters" / f"tt{imdb}.img"
+    try:
+        raw = path.read_bytes()
+    except OSError:
+        return ""
+    if raw.startswith(b"\xff\xd8\xff"):
+        mime = "jpeg"
+    elif raw.startswith(b"RIFF") and raw[8:12] == b"WEBP":
+        mime = "webp"
+    elif raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        mime = "png"
+    else:
+        return ""
+    return f"data:image/{mime};base64," + b64encode(raw).decode("ascii")
+
+
+def photo(movie_id, banner=False):
+    imdb = imdb_ids().get(movie_id)
+    if not imdb:
+        return ""
+    url = "" if banner else local_poster(imdb)
+    if not url:
+        if not st.session_state.get("online_art", True):
+            return ""
+        kind = "background/large" if banner else "poster/medium"
+        url = f"https://images.metahub.space/{kind}/tt{imdb}/img"
+    layout = "film-photo"
+    if not banner and imdb in {"0117880", "5342766", "5950978", "1276121", "0832879"}:
+        layout += " preserve-frame"
+    return f'<div aria-hidden="true" class="{layout}" style="background-image:url({url})"></div>'
 
 
 def scene(key,variant=0,hero=False):

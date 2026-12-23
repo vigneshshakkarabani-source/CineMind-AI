@@ -33,6 +33,8 @@ def main():
         S.popular = S.api.search_movies(limit=3,sort="popular")["movies"]
         S.catalog_version = S.health["catalog_version"]
     sidebar.render()
+    st.sidebar.toggle("Online movie artwork", value=True, key="online_art",
+                      help="Saved posters always work offline. Allow MetaHub to load missing posters and banner images.")
     provider = S.health["conversation_provider"]
     status = "Offline language rules" if provider.startswith("rule_based") else provider+" enabled"
     st.html('<div class="brandline"><span>'+escape(S.health["app_name"])+' &nbsp; / &nbsp; '+escape(S.page)+

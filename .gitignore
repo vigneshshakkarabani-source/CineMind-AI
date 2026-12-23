@@ -18,3 +18,4 @@ submission/
 *.webm
 *.tmp
 reports/final/scoring.lock
+data/posters/

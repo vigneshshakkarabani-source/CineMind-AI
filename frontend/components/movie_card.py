@@ -1,7 +1,7 @@
-"""Escaped catalog typography with locally generated illustrations."""
+"""Movie cards with local posters, optional remote artwork and illustrated fallbacks."""
 from html import escape
 import streamlit as st
-from .art import scene,chips
+from .art import scene,chips,photo
 from .state import S,feedback,recommend,go
 
 
@@ -15,8 +15,10 @@ def artwork(movie):
     badge = f"<b>#{rank:02d}</b>" if rank else ""
     mean = movie["training_average"]
     rating = f"&#9733; {mean:.2f} / 5" if mean is not None else "Unrated"
-    st.html('<div class="print">'+scene(movie["movieId"],style)+badge+
-            '<strong>'+escape(title)+'</strong></div>'+
+    poster = photo(movie["movieId"])
+    layout = "print poster" if poster else "print"
+    st.html(f'<div class="{layout}">'+scene(movie["movieId"],style)+poster+badge+
+            '</div><div class="film-title">'+escape(title)+'</div>'+
             f'<div class="filmmeta">{movie["year"] or "Year unknown"} <span class="stars">{rating}</span>'
             f'{movie["training_count"]:,} training votes</div>'+chips(genres or ["No listed genres"]))
 

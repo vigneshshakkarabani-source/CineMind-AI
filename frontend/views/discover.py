@@ -15,7 +15,9 @@ def render():
     a,b,c = st.columns(3)
     include = a.multiselect("Include all",S.genres,key="search_in")
     exclude = b.multiselect("Avoid",S.genres,key="search_out")
-    labels = {"match":"Best match","title":"Title","year":"Newest first","popular":"Training popularity","rating":"Training average"}
+    labels = {"match":"Best match","title":"Title A to Z", "title_desc":"Title Z to A",
+              "year":"Newest first", "oldest":"Oldest first", "popular":"Most votes",
+              "least_votes":"Fewest votes", "rating":"Highest rated", "lowest_rating":"Lowest rated"}
     sort = c.selectbox("Sort by",list(labels),format_func=labels.get,key="search_sort")
     low,high = None,None
     if st.checkbox("Restrict release years",key="search_limit"):

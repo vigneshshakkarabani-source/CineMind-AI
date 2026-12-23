@@ -12,7 +12,7 @@ Genres = Annotated[list[Genre]|None,Query()]
 @router.get("/movies/search")
 def search(service:AppService,q:str=Query("",max_length=150),include:Genres=None,exclude:Genres=None,
            minimum_year:Year=None,maximum_year:Year=None,offset:int=Query(0,ge=0,le=10000),
-           limit:int=Query(10,ge=1,le=40),sort:Literal["match","title","year","popular","rating"]="match") -> Results:
+           limit:int=Query(10,ge=1,le=40),sort:Literal["match","title","year","popular","rating","title_desc","oldest","least_votes","lowest_rating"]="match") -> Results:
     return service.catalog.search(q,include or [],exclude or [],minimum_year,maximum_year,sort,offset,limit)
 
 

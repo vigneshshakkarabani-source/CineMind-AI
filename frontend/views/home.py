@@ -1,14 +1,27 @@
 import streamlit as st
-from frontend.components.art import scene,stats
+from frontend.components.art import scene,stats,photo
+from html import escape
 from frontend.components.movie_card import grid
 from frontend.components.state import S,go,recommend
 
 
 def render():
-    st.html('<section class="cinema">'+scene(1000000,0,True)+
-        '<div class="intro"><div class="eyebrow">Your personal cinema</div>'
-        '<h1>Discover Your Next<br><span>Favorite Movie</span></h1>'
-        '<p>Start with a film you love. Explore the catalog by genre, refine your picks and see why each title fits.</p></div></section>')
+    films = S.popular
+    index = S.get("spotlight", 0) % len(films)
+    film = films[index]
+    title = escape(film.get("clean_title") or film["title"])
+    genres = escape(" / ".join(film["genres"][:3]))
+    st.html('<section class="cinema">'+scene(film["movieId"],index%5,True)+
+            photo(film["movieId"],banner=True)+
+            f'<div class="intro"><div class="eyebrow">MovieLens spotlight &nbsp; {index+1} / {len(films)}</div>'
+            f'<h1>{title}</h1><p>{film["year"] or ""} &nbsp; {genres}</p></div></section>')
+    def move(step):
+        S.spotlight = (index + step) % len(films)
+    left,center,right = st.columns([1,2,1])
+    left.button("Previous",on_click=move,args=(-1,),width="stretch")
+    if center.button("More like this",width="stretch"):
+        recommend(similar_to=film["movieId"],model="auto")
+    right.button("Next",on_click=move,args=(1,),width="stretch")
     a,b,c = st.columns(3)
     if a.button("Get Recommendations",type="primary",icon=":material/auto_awesome:",width="stretch"):
         recommend()
@@ -18,7 +31,7 @@ def render():
         go("Discover")
     stats(S.analytics["dataset"])
     st.subheader("Popular on MovieLens")
-    st.caption("Most rated in the MovieLens training data · Original title art")
+    st.caption("Most rated in the MovieLens training data")
     grid(S.popular,"home",controls=False)
     st.subheader("Explore a genre")
     for col,g in zip(st.columns(5),["Action","Drama","Comedy","Thriller","Sci-Fi"]):

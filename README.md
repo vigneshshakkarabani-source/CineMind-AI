@@ -4,9 +4,15 @@
 
 **A conversational movie recommender built with FastAPI, Streamlit and MovieLens.**
 
-Start with a film, narrow the year range and tell the assistant what to skip. CineMind AI explains each pick using local MovieLens evidence. The default experience runs offline after setup.
+Start with a film, narrow the year range and tell the assistant what to skip. CineMind AI explains each pick using local MovieLens evidence. Recommendations run offline after setup. Online movie artwork is enabled by default. Saved posters work offline. Turn off **Online movie artwork** in the sidebar to disable remote requests for missing posters and spotlight backdrops. Discover supports title, release year, vote count and average rating in either direction.
 
 [Watch the demo](presentation/CineMind_AI_Demo.mp4) · [Read the report](reports/final/CineMind_AI_Project_Report.pdf) · [View slides](presentation/CineMind_AI_Final_Presentation.pdf) · [Run locally](#run-locally)
+
+## Movie posters
+
+After preparing MovieLens, run `python download_posters.py` to populate the local, Git-ignored `data/posters/` directory (about 705 MB). Run again to resume. The downloader uses IMDb IDs for MetaHub, then selected title-specific sources including TMDB and TVDB. The files retain their original image bytes with an .img extension. The cache is separate from the published release.
+
+Two documentaries use screening posters, T2 3-D uses a promotional image, and the Rick and Morty courtroom special and Jon Stewart Has Left the Building use video stills. The app preserves their full frames. Source URLs and exceptions are recorded in [the downloader](download_posters.py).
 
 ## Downloads
 
