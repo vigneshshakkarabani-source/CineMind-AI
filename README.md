@@ -1,7 +1,21 @@
 # CineMind AI
-### Intelligent Conversational Movie Recommendation System
+
+[![Offline tests](https://github.com/vigneshshakkarabani-source/CineMind-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/vigneshshakkarabani-source/CineMind-AI/actions/workflows/tests.yml)
+
+**A conversational movie recommender built with FastAPI, Streamlit and MovieLens.**
 
 Start with a film, narrow the year range and tell the assistant what to skip. CineMind AI explains each pick using local MovieLens evidence. The default experience runs offline after setup.
+
+[Watch the demo](presentation/CineMind_AI_Demo.mp4) · [Read the report](reports/final/CineMind_AI_Project_Report.pdf) · [View slides](presentation/CineMind_AI_Final_Presentation.pdf) · [Run locally](#run-locally)
+
+## Downloads
+
+The [project release](https://github.com/vigneshshakkarabani-source/CineMind-AI/releases/tag/v1.0.0) includes two independent downloads.
+
+- **CineMind_AI_Final_Submission.zip** contains the academic submission with source, notebooks, evaluation results, documentation and demo.
+- **CineMind_AI_Resources.zip** contains the raw MovieLens snapshot, processed splits, trained models and review images. Extract into the project root of a fresh checkout to populate `data/` and `artifacts/`. The [GroupLens terms](docs/MovieLens_README.txt) apply to the data and transformations. Commercial use requires prior permission.
+
+Compare each download against `SHA256SUMS.txt` using `Get-FileHash <filename>`. Only load serialized models from a trusted source. To rebuild locally, skip the resources archive and follow the setup below.
 
 ![Desktop home](reports/final/screenshots/01_home.png)
 
@@ -46,6 +60,13 @@ Popularity led both comparisons. Its paired 95% bootstrap interval against CF in
 Try “I liked Shutter Island.” Then “Only movies from 2000 onward.” Then “Skip horror.” Select Seen, ask Why and remove the Horror restriction. The year remains active. Local rules resolve preferences, titles and list positions. An optional provider can extract structured intent for unresolved language. The application filters the catalog, uses genre similarity for explicit tastes, penalizes overlap with dislikes and generates explanations locally. All 20 offline HTTP scenarios passed. These scripts test behavior. MovieLens contains no real conversations or satisfaction labels.
 
 ## Run locally
+
+Clone the project or extract the source archive first.
+
+```powershell
+git clone https://github.com/vigneshshakkarabani-source/CineMind-AI.git
+cd CineMind-AI
+```
 
 From the source root in Windows PowerShell with Python 3.11 installed, use the following commands. The lock captures the tested Windows environment. Other platforms can use requirements.txt. Keep the bundled reports and config.
 
